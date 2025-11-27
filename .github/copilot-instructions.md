@@ -41,6 +41,15 @@ src/
   - Utiliser des types pour les unions et intersections
   - Éviter `any`, privilégier `unknown` si nécessaire
   - Définir les types de retour des fonctions explicitement
+  - **OBLIGATOIRE**: Utiliser strictement `===` et `!==` (jamais `==` ou `!=`)
+  - **OBLIGATOIRE**: Vérifier explicitement les valeurs nullables avec `=== null` ou `!== null`
+  - **OBLIGATOIRE**: Utiliser le mot-clé `type` pour tous les imports de types:
+    ```ts
+    import type MyDefaultType from 'mytypefile'
+    import type { MyType } from 'anothertypefile'
+    import aClass, { type aType } from 'a-module'
+    import { aFunction, type aInterface } from 'another-module'
+    ```
 
 - **Composants**:
   - Privilégier les Server Components par défaut
@@ -129,11 +138,12 @@ src/
 - Créer des index sur les champs fréquemment recherchés
 - Utiliser les transactions pour les opérations critiques (tirage)
 
-### API Routes
-- Valider toutes les entrées utilisateur
-- Retourner des codes HTTP appropriés (200, 201, 400, 404, 500)
-- Gérer les erreurs de manière cohérente
-- Structure de réponse standardisée:
+### API Routes et Server Actions
+- **OBLIGATOIRE**: Utiliser les Server Actions Next.js avec `'use server'` au lieu de fetch manuel côté client
+- Les Server Actions doivent être dans des fichiers séparés (par convention dans `src/actions/`)
+- Valider toutes les entrées utilisateur (utiliser Zod pour la validation)
+- Retourner des codes HTTP appropriés (200, 201, 400, 404, 500) pour les API Routes
+- Structure de réponse standardisée pour les actions:
   ```typescript
   { success: true, data: ... }
   { success: false, error: "message" }
@@ -146,12 +156,16 @@ src/
 - Utiliser des variables d'environnement pour les secrets
 - Rate limiting sur les endpoints sensibles
 
-### UI/UX
+### UI/UX et State Management
 - Design responsive (mobile-first)
 - États de chargement clairs
 - Messages d'erreur explicites et en français
 - Confirmations pour les actions destructives
 - Feedback visuel pour toutes les actions
+- **OBLIGATOIRE**: Utiliser React Context pour la gestion de l'état utilisateur
+- **OBLIGATOIRE**: Stocker uniquement le token JWT dans localStorage (pas les données utilisateur)
+- Récupérer les données utilisateur depuis l'API avec le token
+- **Accessibilité**: Assurer un bon contraste pour la lisibilité (texte noir/gris foncé sur fond clair)
 
 ### Performance
 - Utiliser les Server Components pour le rendu initial
